@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delícias de Ouro | Bolos Artesanais</title>
+  <meta name="description" content="Landing page mobile-first para boleria fictícia gourmet, com vitrine de bolos, encomendas por WhatsApp e Instagram." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fontes elegantes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F1E7',
+            creamSoft: '#FFF9F0',
+            chocolate: '#2C1D17',
+            brown: '#5B4033',
+            caramel: '#B58A55',
+            gold: '#C59A5A',
+            rose: '#EBC7BC'
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Montserrat', 'sans-serif']
+          },
+          boxShadow: {
+            premium: '0 20px 50px rgba(44, 29, 23, 0.12)',
+            soft: '0 12px 35px rgba(91, 64, 51, 0.10)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background: #F7F1E7;
+      color: #2C1D17;
+    }
+
+    .grain {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grain::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(44, 29, 23, 0.05) 1px, transparent 0);
+      background-size: 18px 18px;
+      opacity: .35;
+      pointer-events: none;
+    }
+
+    .hero-overlay {
+      background: linear-gradient(90deg, rgba(44,29,23,.72), rgba(44,29,23,.38), rgba(44,29,23,.10));
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #8B6136, #D2AB6B, #A87945);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .card-hover {
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(44, 29, 23, .16);
+      border-color: rgba(197, 154, 90, .45);
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .menu-open {
+      max-height: 340px;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .menu-closed {
+      max-height: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-gold selection:text-white">
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/40 bg-creamSoft/85 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <a href="#topo" class="group flex items-center gap-3" aria-label="Voltar ao topo">
+        <div class="grid h-11 w-11 place-items-center rounded-full border border-gold/35 bg-white/70 shadow-soft">
+          <i class="fa-solid fa-cake-candles text-lg text-gold"></i>
+        </div>
+        <div class="leading-tight">
+          <p class="font-serif text-xl font-bold tracking-tight text-chocolate">Delícias de Ouro</p>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.32em] text-caramel">Boleria Gourmet</p>
+        </div>
+      </a>
+
+      <div class="hidden items-center gap-8 text-sm font-semibold text-brown md:flex">
+        <a href="#vitrine" class="transition hover:text-gold">Vitrine</a>
+        <a href="#encomendas" class="transition hover:text-gold">Encomendas</a>
+        <a href="#instagram" class="transition hover:text-gold">Redes Sociais</a>
+        <a href="#contato" class="rounded-full bg-chocolate px-5 py-3 text-white shadow-soft transition hover:bg-brown">Contato</a>
+      </div>
+
+      <button id="menuBtn" class="grid h-11 w-11 place-items-center rounded-full border border-gold/25 bg-white/70 text-chocolate shadow-soft md:hidden" aria-label="Abrir menu">
+        <i id="menuIcon" class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="menu-closed overflow-hidden border-t border-gold/10 bg-creamSoft/95 px-5 transition-all duration-300 md:hidden">
+      <div class="mx-auto flex max-w-7xl flex-col gap-2 py-4 text-sm font-semibold text-brown">
+        <a href="#vitrine" class="mobile-link rounded-2xl px-4 py-3 hover:bg-white">Vitrine</a>
+        <a href="#encomendas" class="mobile-link rounded-2xl px-4 py-3 hover:bg-white">Encomendas</a>
+        <a href="#instagram" class="mobile-link rounded-2xl px-4 py-3 hover:bg-white">Redes Sociais</a>
+        <a href="#contato" class="mobile-link rounded-2xl bg-chocolate px-4 py-3 text-white">Contato</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="relative min-h-[92vh] overflow-hidden pt-24 md:min-h-screen">
+      <img
+        src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1600&q=90"
+        alt="Bolo de chocolate artesanal com cobertura cremosa"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 hero-overlay"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-chocolate/55 via-transparent to-transparent"></div>
+
+      <div class="relative z-10 mx-auto flex min-h-[82vh] max-w-7xl items-center px-5 py-16 lg:px-8">
+        <div class="max-w-2xl text-white">
+          <span class="fade-up inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-creamSoft backdrop-blur-md">
+            <i class="fa-solid fa-sparkles text-gold"></i>
+            Feito com carinho
+          </span>
+          <h1 class="fade-up mt-6 font-serif text-5xl font-bold leading-[1.03] tracking-tight md:text-7xl">
+            Adoçando seus melhores momentos.
+          </h1>
+          <p class="fade-up mt-5 max-w-xl text-base leading-8 text-creamSoft/90 md:text-lg">
+            Bolos artesanais, elegantes e memoráveis para aniversários, casamentos, eventos e momentos especiais.
+          </p>
+          <div class="fade-up mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="#vitrine" class="inline-flex items-center justify-center rounded-full bg-gold px-7 py-4 text-sm font-bold uppercase tracking-[0.18em] text-white shadow-premium transition hover:scale-[1.02] hover:bg-caramel">
+              Ver Vitrine
+              <i class="fa-solid fa-arrow-down ml-3 text-xs"></i>
+            </a>
+            <button onclick="openCustomWhatsApp()" class="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/15 px-7 py-4 text-sm font-bold uppercase tracking-[0.18em] text-white backdrop-blur-md transition hover:bg-white/25">
+              Pedir orçamento
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grain bg-cream px-5 py-16 lg:px-8 lg:py-24">
+      <div class="relative z-10 mx-auto max-w-7xl">
+        <div class="grid gap-6 md:grid-cols-3">
+          <article class="fade-up rounded-[2rem] border border-white/70 bg-white/55 p-7 shadow-soft backdrop-blur-sm">
+            <div class="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-gold/15 text-gold">
+              <i class="fa-solid fa-whisk"></i>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-chocolate">Massa artesanal</h2>
+            <p class="mt-3 text-sm leading-7 text-brown/80">Receitas preparadas em pequenos lotes para manter textura, sabor e frescor.</p>
+          </article>
+
+          <article class="fade-up rounded-[2rem] border border-white/70 bg-white/55 p-7 shadow-soft backdrop-blur-sm">
+            <div class="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-gold/15 text-gold">
+              <i class="fa-solid fa-gem"></i>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-chocolate">Acabamento premium</h2>
+            <p class="mt-3 text-sm leading-7 text-brown/80">Decorações sofisticadas, delicadas e pensadas para encantar antes da primeira fatia.</p>
+          </article>
+
+          <article class="fade-up rounded-[2rem] border border-white/70 bg-white/55 p-7 shadow-soft backdrop-blur-sm">
+            <div class="mb-5 grid h-12 w-12 place-items-center rounded-2xl bg-gold/15 text-gold">
+              <i class="fa-solid fa-heart"></i>
+            </div>
+            <h2 class="font-serif text-2xl font-bold text-chocolate">Feito sob encomenda</h2>
+            <p class="mt-3 text-sm leading-7 text-brown/80">Cada pedido é adaptado ao seu evento, ao seu gosto e ao estilo da comemoração.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="vitrine" class="bg-creamSoft px-5 py-16 lg:px-8 lg:py-24">
+      <div class="mx-auto max-w-7xl">
+        <div class="fade-up mx-auto max-w-2xl text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.32em] text-caramel">Nossa vitrine</span>
+          <h2 class="mt-3 font-serif text-4xl font-bold tracking-tight text-chocolate md:text-5xl">Bolos que parecem joias.</h2>
+          <p class="mt-5 text-sm leading-7 text-brown/80 md:text-base">Escolha um dos modelos disponíveis e envie sua encomenda diretamente pelo WhatsApp.</p>
+        </div>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="fade-up card-hover overflow-hidden rounded-[2rem] border border-gold/15 bg-white shadow-soft">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=900&q=90" alt="Bolo Red Velvet" class="h-full w-full object-cover transition duration-500 hover:scale-110" />
+              <span class="absolute left-4 top-4 rounded-full bg-white/90 px-4 py-2 text-xs font-bold text-caramel shadow-soft">Mais pedido</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-4">
+                <h3 class="font-serif text-2xl font-bold text-chocolate">Red Velvet Clássico</h3>
+                <p class="whitespace-nowrap rounded-full bg-cream px-3 py-2 text-sm font-bold text-caramel">R$ 139</p>
+              </div>
+              <p class="mt-3 text-sm leading-7 text-brown/80">Massa aveludada, recheio cream cheese e finalização delicada com frutas vermelhas.</p>
+              <button onclick="orderCake('Red Velvet Clássico')" class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-chocolate px-5 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white transition hover:bg-brown">
+                Encomendar
+                <i class="fa-brands fa-whatsapp ml-3 text-lg"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="fade-up card-hover overflow-hidden rounded-[2rem] border border-gold/15 bg-white shadow-soft">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=90" alt="Bolo de Chocolate Belga" class="h-full w-full object-cover transition duration-500 hover:scale-110" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-4">
+                <h3 class="font-serif text-2xl font-bold text-chocolate">Chocolate Belga</h3>
+                <p class="whitespace-nowrap rounded-full bg-cream px-3 py-2 text-sm font-bold text-caramel">R$ 159</p>
+              </div>
+              <p class="mt-3 text-sm leading-7 text-brown/80">Camadas intensas de chocolate, ganache cremosa e raspas artesanais premium.</p>
+              <button onclick="orderCake('Chocolate Belga')" class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-chocolate px-5 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white transition hover:bg-brown">
+                Encomendar
+                <i class="fa-brands fa-whatsapp ml-3 text-lg"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="fade-up card-hover overflow-hidden rounded-[2rem] border border-gold/15 bg-white shadow-soft">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=90" alt="Bolo de Morango e Ninho" class="h-full w-full object-cover transition duration-500 hover:scale-110" />
+              <span class="absolute left-4 top-4 rounded-full bg-rose/90 px-4 py-2 text-xs font-bold text-chocolate shadow-soft">Delicado</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-4">
+                <h3 class="font-serif text-2xl font-bold text-chocolate">Morango & Ninho</h3>
+                <p class="whitespace-nowrap rounded-full bg-cream px-3 py-2 text-sm font-bold text-caramel">R$ 129</p>
+              </div>
+              <p class="mt-3 text-sm leading-7 text-brown/80">Recheio de leite Ninho, morangos frescos e cobertura leve com toque elegante.</p>
+              <button onclick="orderCake('Morango & Ninho')" class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-chocolate px-5 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white transition hover:bg-brown">
+                Encomendar
+                <i class="fa-brands fa-whatsapp ml-3 text-lg"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="fade-up card-hover overflow-hidden rounded-[2rem] border border-gold/15 bg-white shadow-soft">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=900&q=90" alt="Bolo de aniversário decorado" class="h-full w-full object-cover transition duration-500 hover:scale-110" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-4">
+                <h3 class="font-serif text-2xl font-bold text-chocolate">Celebração Dourada</h3>
+                <p class="whitespace-nowrap rounded-full bg-cream px-3 py-2 text-sm font-bold text-caramel">R$ 179</p>
+              </div>
+              <p class="mt-3 text-sm leading-7 text-brown/80">Bolo festivo com decoração sofisticada, ideal para aniversários e comemorações.</p>
+              <button onclick="orderCake('Celebração Dourada')" class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-chocolate px-5 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white transition hover:bg-brown">
+                Encomendar
+                <i class="fa-brands fa-whatsapp ml-3 text-lg"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="fade-up card-hover overflow-hidden rounded-[2rem] border border-gold/15 bg-white shadow-soft">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=900&q=90" alt="Cupcakes e mini bolos" class="h-full w-full object-cover transition duration-500 hover:scale-110" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-4">
+                <h3 class="font-serif text-2xl font-bold text-chocolate">Mini Gourmet</h3>
+                <p class="whitespace-nowrap rounded-full bg-cream px-3 py-2 text-sm font-bold text-caramel">R$ 89</p>
+              </div>
+              <p class="mt-3 text-sm leading-7 text-brown/80">Mini bolos decorados para presentes, mesas de doces e eventos intimistas.</p>
+              <button onclick="orderCake('Mini Gourmet')" class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-chocolate px-5 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white transition hover:bg-brown">
+                Encomendar
+                <i class="fa-brands fa-whatsapp ml-3 text-lg"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="fade-up card-hover overflow-hidden rounded-[2rem] border border-gold/15 bg-white shadow-soft">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=900&q=90" alt="Bolo de casamento branco" class="h-full w-full object-cover transition duration-500 hover:scale-110" />
+              <span class="absolute left-4 top-4 rounded-full bg-white/90 px-4 py-2 text-xs font-bold text-caramel shadow-soft">Premium</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-4">
+                <h3 class="font-serif text-2xl font-bold text-chocolate">Noiva Clássica</h3>
+                <p class="whitespace-nowrap rounded-full bg-cream px-3 py-2 text-sm font-bold text-caramel">R$ 249</p>
+              </div>
+              <p class="mt-3 text-sm leading-7 text-brown/80">Modelo elegante para casamento, com acabamento clean, flores e camadas suaves.</p>
+              <button onclick="orderCake('Noiva Clássica')" class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-chocolate px-5 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white transition hover:bg-brown">
+                Encomendar
+                <i class="fa-brands fa-whatsapp ml-3 text-lg"></i>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="encomendas" class="grain bg-cream px-5 py-16 lg:px-8 lg:py-24">
+      <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_.9fr]">
+        <div class="fade-up">
+          <span class="text-xs font-bold uppercase tracking-[0.32em] text-caramel">Bolo personalizado</span>
+          <h2 class="mt-3 font-serif text-4xl font-bold tracking-tight text-chocolate md:text-5xl">Não encontrou o que procurava? Crie seu bolo.</h2>
+          <p class="mt-5 text-base leading-8 text-brown/80">Conte para nós o tema, sabor, quantidade de pessoas e estilo desejado. Transformamos sua ideia em um bolo elegante, saboroso e feito para o seu momento.</p>
+
+          <div class="mt-8 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-3xl border border-white/80 bg-white/60 p-5 shadow-soft">
+              <p class="font-serif text-3xl font-bold gold-text">01</p>
+              <p class="mt-2 text-sm font-semibold text-chocolate">Você envia a ideia</p>
+            </div>
+            <div class="rounded-3xl border border-white/80 bg-white/60 p-5 shadow-soft">
+              <p class="font-serif text-3xl font-bold gold-text">02</p>
+              <p class="mt-2 text-sm font-semibold text-chocolate">Montamos a proposta</p>
+            </div>
+            <div class="rounded-3xl border border-white/80 bg-white/60 p-5 shadow-soft">
+              <p class="font-serif text-3xl font-bold gold-text">03</p>
+              <p class="mt-2 text-sm font-semibold text-chocolate">Você confirma o pedido</p>
+            </div>
+          </div>
+        </div>
+
+        <form id="customForm" class="fade-up rounded-[2rem] border border-gold/20 bg-white p-6 shadow-premium md:p-8">
+          <h3 class="font-serif text-3xl font-bold text-chocolate">Solicitar orçamento</h3>
+          <p class="mt-2 text-sm leading-6 text-brown/75">Preencha as informações e envie sua solicitação pelo WhatsApp.</p>
+
+          <label class="mt-6 block text-sm font-bold text-brown" for="tema">Tema do bolo</label>
+          <input id="tema" type="text" placeholder="Ex: aniversário floral, casamento, infantil..." class="mt-2 w-full rounded-2xl border border-gold/20 bg-creamSoft px-4 py-4 text-sm outline-none transition focus:border-gold" />
+
+          <label class="mt-4 block text-sm font-bold text-brown" for="sabor">Sabor ou recheio desejado</label>
+          <input id="sabor" type="text" placeholder="Ex: chocolate, Ninho, morango, doce de leite..." class="mt-2 w-full rounded-2xl border border-gold/20 bg-creamSoft px-4 py-4 text-sm outline-none transition focus:border-gold" />
+
+          <label class="mt-4 block text-sm font-bold text-brown" for="tamanho">Tamanho / quantidade de pessoas</label>
+          <input id="tamanho" type="text" placeholder="Ex: 20 pessoas, 2kg, 3 andares..." class="mt-2 w-full rounded-2xl border border-gold/20 bg-creamSoft px-4 py-4 text-sm outline-none transition focus:border-gold" />
+
+          <label class="mt-4 block text-sm font-bold text-brown" for="obs">Observações</label>
+          <textarea id="obs" rows="4" placeholder="Detalhes de decoração, data do evento, preferências..." class="mt-2 w-full resize-none rounded-2xl border border-gold/20 bg-creamSoft px-4 py-4 text-sm outline-none transition focus:border-gold"></textarea>
+
+          <button type="submit" class="mt-6 inline-flex w-full items-center justify-center rounded-full bg-gold px-6 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white shadow-soft transition hover:bg-caramel">
+            Enviar orçamento
+            <i class="fa-brands fa-whatsapp ml-3 text-lg"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section id="instagram" class="bg-chocolate px-5 py-16 text-white lg:px-8 lg:py-24">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[.85fr_1fr]">
+        <div class="fade-up">
+          <span class="text-xs font-bold uppercase tracking-[0.32em] text-gold">Instagram</span>
+          <h2 class="mt-3 font-serif text-4xl font-bold tracking-tight md:text-5xl">Acompanhe nossas criações.</h2>
+          <p class="mt-5 text-base leading-8 text-cream/80">Veja bastidores, modelos prontos, inspirações para festas e novidades da nossa vitrine artesanal.</p>
+
+          <a href="https://instagram.com/" target="_blank" rel="noopener" class="mt-8 inline-flex w-full items-center justify-center rounded-full bg-creamSoft px-7 py-4 text-sm font-bold uppercase tracking-[0.16em] text-chocolate shadow-premium transition hover:scale-[1.02] sm:w-auto">
+            <span class="mr-3 grid h-8 w-8 place-items-center rounded-full border border-gold/30 bg-gold/15 text-gold">
+              <i class="fa-brands fa-instagram"></i>
+            </span>
+            Siga nosso Instagram
+          </a>
+        </div>
+
+        <div class="fade-up rounded-[2rem] border border-white/10 bg-white/[0.06] p-4 shadow-premium backdrop-blur-xl md:p-6">
+          <div class="mb-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="grid h-11 w-11 place-items-center rounded-full bg-gold/20 text-gold">
+                <i class="fa-solid fa-cake-candles"></i>
+              </div>
+              <div>
+                <p class="font-serif text-xl font-bold">@deliciasdeouro</p>
+                <p class="text-xs text-cream/65">Bolos artesanais premium</p>
+              </div>
+            </div>
+            <i class="fa-brands fa-instagram text-2xl text-gold"></i>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=500&q=85" alt="Post de bolo artesanal" class="aspect-square rounded-2xl object-cover" />
+            <img src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=500&q=85" alt="Post de bolo decorado" class="aspect-square rounded-2xl object-cover" />
+            <img src="https://images.unsplash.com/photo-1557925923-cd4648e211a0?auto=format&fit=crop&w=500&q=85" alt="Post de confeitaria" class="aspect-square rounded-2xl object-cover" />
+            <img src="https://images.unsplash.com/photo-1562440499-64c9a111f713?auto=format&fit=crop&w=500&q=85" alt="Post de bolo gourmet" class="aspect-square rounded-2xl object-cover" />
+            <img src="https://images.unsplash.com/photo-1599785209707-a456fc1337bb?auto=format&fit=crop&w=500&q=85" alt="Post de bolo com frutas" class="aspect-square rounded-2xl object-cover" />
+            <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=500&q=85" alt="Post de bolo chocolate" class="aspect-square rounded-2xl object-cover" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato" class="bg-creamSoft px-5 py-12 lg:px-8">
+    <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1fr_1fr_1fr]">
+      <div>
+        <div class="flex items-center gap-3">
+          <div class="grid h-11 w-11 place-items-center rounded-full border border-gold/35 bg-white shadow-soft">
+            <i class="fa-solid fa-cake-candles text-gold"></i>
+          </div>
+          <div>
+            <p class="font-serif text-xl font-bold text-chocolate">Delícias de Ouro</p>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.32em] text-caramel">Boleria Gourmet</p>
+          </div>
+        </div>
+        <p class="mt-5 max-w-sm text-sm leading-7 text-brown/75">Landing page fictícia criada para portfólio, com foco em encomendas, estética premium e experiência mobile-first.</p>
+      </div>
+
+      <div>
+        <h3 class="font-serif text-xl font-bold text-chocolate">Contato</h3>
+        <ul class="mt-4 space-y-3 text-sm text-brown/80">
+          <li><i class="fa-solid fa-location-dot mr-2 text-gold"></i>Rua das Flores, 120 - Centro</li>
+          <li><i class="fa-solid fa-clock mr-2 text-gold"></i>Seg a Sáb: 08h às 18h</li>
+          <li><i class="fa-brands fa-whatsapp mr-2 text-gold"></i>(75) 99999-9999</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-serif text-xl font-bold text-chocolate">Links rápidos</h3>
+        <div class="mt-4 flex flex-col gap-3 text-sm font-semibold text-brown/80">
+          <a href="#topo" class="transition hover:text-gold">Voltar ao topo</a>
+          <a href="#vitrine" class="transition hover:text-gold">Ver vitrine</a>
+          <a href="#encomendas" class="transition hover:text-gold">Pedir orçamento</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-10 max-w-7xl border-t border-gold/15 pt-6 text-center text-xs font-medium uppercase tracking-[0.18em] text-brown/55">
+      © 2026 Delícias de Ouro. Site fictício para portfólio.
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = '5575999999999';
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuBtn.addEventListener('click', () => {
+      const isClosed = mobileMenu.classList.contains('menu-closed');
+      mobileMenu.classList.toggle('menu-closed', !isClosed);
+      mobileMenu.classList.toggle('menu-open', isClosed);
+      menuIcon.className = isClosed ? 'fa-solid fa-xmark text-xl' : 'fa-solid fa-bars text-xl';
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('menu-closed');
+        mobileMenu.classList.remove('menu-open');
+        menuIcon.className = 'fa-solid fa-bars text-xl';
+      });
+    });
+
+    function orderCake(cakeName) {
+      const message = `Olá, gostaria de encomendar o bolo ${cakeName} que vi na vitrine. Qual o prazo de entrega?`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    function openCustomWhatsApp() {
+      const message = 'Olá, gostaria de solicitar um orçamento para um bolo personalizado. Pode me ajudar?';
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    const customForm = document.getElementById('customForm');
+    customForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const tema = document.getElementById('tema').value.trim() || 'não informado';
+      const sabor = document.getElementById('sabor').value.trim() || 'não informado';
+      const tamanho = document.getElementById('tamanho').value.trim() || 'não informado';
+      const obs = document.getElementById('obs').value.trim() || 'sem observações adicionais';
+
+      const message = `Olá, gostaria de solicitar um orçamento para um bolo personalizado.%0A%0ATema: ${tema}%0ASabor/Recheio: ${sabor}%0ATamanho: ${tamanho}%0AObservações: ${obs}`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+      window.open(url, '_blank');
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(element => observer.observe(element));
+  </script>
+</body>
+</html>
